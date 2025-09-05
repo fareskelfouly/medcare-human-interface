@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - MedCare Human Interface</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-btn {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        .test-btn:hover {
+            background: #0056b3;
+        }
+        .result {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            border-left: 4px solid #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 MedCare Human Interface Test</h1>
+        <p>This page tests the online human interface with sample data.</p>
+        
+        <h3>Test Options:</h3>
+        <button class="test-btn" onclick="testWithSampleData()">Test with Sample Data</button>
+        <button class="test-btn" onclick="testWithArabicData()">Test with Arabic Data</button>
+        <button class="test-btn" onclick="clearTestData()">Clear Test Data</button>
+        
+        <div id="result" class="result" style="display: none;">
+            <h4>Test Result:</h4>
+            <p id="resultText"></p>
+        </div>
+        
+        <h3>Manual Test:</h3>
+        <p>You can also manually test by adding this URL parameter:</p>
+        <code id="sampleUrl"></code>
+    </div>
+
+    <script>
+        // Sample test data
+        const sampleData = {
+            sessionId: "test-session-123",
+            messages: [
+                {
+                    content: "Hello, I need help with my appointment",
+                    sender: "user",
+                    timestamp: new Date().toISOString()
+                },
+                {
+                    content: "Hello! I'm your health assistant. How can I help you today?",
+                    sender: "bot",
+                    timestamp: new Date().toISOString()
+                }
+            ],
+            customerInfo: {
+                name: "John Doe",
+                phone: "+1234567890",
+                email: "john@example.com",
+                issueType: "appointment"
+            },
+            timestamp: new Date().toISOString(),
+            handoffReason: "Customer requested human assistance"
+        };
+
+        const arabicData = {
+            sessionId: "test-session-arabic-456",
+            messages: [
+                {
+                    content: "السلام عليكم، أحتاج مساعدة في موعدي",
+                    sender: "user",
+                    timestamp: new Date().toISOString()
+                },
+                {
+                    content: "وعليكم السلام! أهلاً بك في معمل الحرية. كيف يمكنني مساعدتك اليوم؟ 😊",
+                    sender: "bot",
+                    timestamp: new Date().toISOString()
+                }
+            ],
+            customerInfo: {
+                name: "أحمد محمد",
+                phone: "+966501234567",
+                email: "ahmed@example.com",
+                issueType: "appointment"
+            },
+            timestamp: new Date().toISOString(),
+            handoffReason: "Customer requested human assistance"
+        };
+
+        function testWithSampleData() {
+            const encodedData = encodeURIComponent(JSON.stringify(sampleData));
+            const testUrl = `online-human.html?data=${encodedData}`;
+            
+            // Store in localStorage as backup
+            localStorage.setItem('pendingHumanHandoff', JSON.stringify(sampleData));
+            
+            showResult(`Opening interface with sample data...`);
+            window.open(testUrl, '_blank');
+        }
+
+        function testWithArabicData() {
+            const encodedData = encodeURIComponent(JSON.stringify(arabicData));
+            const testUrl = `online-human.html?data=${encodedData}`;
+            
+            // Store in localStorage as backup
+            localStorage.setItem('pendingHumanHandoff', JSON.stringify(arabicData));
+            
+            showResult(`Opening interface with Arabic data...`);
+            window.open(testUrl, '_blank');
+        }
+
+        function clearTestData() {
+            localStorage.removeItem('pendingHumanHandoff');
+            localStorage.removeItem('humanResponse');
+            localStorage.removeItem('humanTransfer');
+            showResult(`Test data cleared from localStorage`);
+        }
+
+        function showResult(message) {
+            document.getElementById('result').style.display = 'block';
+            document.getElementById('resultText').textContent = message;
+        }
+
+        // Show sample URL
+        window.onload = function() {
+            const encodedData = encodeURIComponent(JSON.stringify(sampleData));
+            const sampleUrl = `${window.location.origin}${window.location.pathname.replace('test.html', '')}online-human.html?data=${encodedData}`;
+            document.getElementById('sampleUrl').textContent = sampleUrl;
+        };
+    </script>
+</body>
+</html>

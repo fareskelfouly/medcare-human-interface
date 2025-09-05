@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCare Human Agent - Online Interface</title>
+    <link rel="stylesheet" href="online-human-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <div class="header-left">
+                <span class="contact-info">medcare@example.com</span>
+                <span class="location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Online Human Agent
+                </span>
+            </div>
+            <div class="header-right">
+                <div class="connection-status" id="connectionStatus">
+                    <span class="status-indicator offline"></span>
+                    <span>Waiting for connection...</span>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="main-nav">
+            <div class="nav-left">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>MEDCARE</h1>
+                        <p>HUMAN AGENT</p>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="agent-controls">
+                    <button id="refreshConnection" class="agent-btn">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh
+                    </button>
+                    <button id="endSession" class="agent-btn danger">
+                        <i class="fas fa-times"></i>
+                        End Session
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Session Info Panel -->
+        <div class="session-panel">
+            <div class="session-info">
+                <h3><i class="fas fa-user-friends"></i> Active Session</h3>
+                <div class="session-details">
+                    <p><strong>Session ID:</strong> <span id="sessionIdDisplay">Not connected</span></p>
+                    <p><strong>Started:</strong> <span id="sessionTime">-</span></p>
+                    <p><strong>Status:</strong> <span class="status-active" id="sessionStatus">Waiting</span></p>
+                    <p><strong>Messages:</strong> <span id="messageCount">0</span></p>
+                </div>
+            </div>
+            
+            <div class="customer-info">
+                <h4><i class="fas fa-user"></i> Customer Information</h4>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Name:</label>
+                        <input type="text" id="customerName" placeholder="Enter customer name">
+                    </div>
+                    <div class="info-item">
+                        <label>Phone:</label>
+                        <input type="tel" id="customerPhone" placeholder="Enter phone number">
+                    </div>
+                    <div class="info-item">
+                        <label>Email:</label>
+                        <input type="email" id="customerEmail" placeholder="Enter email address">
+                    </div>
+                    <div class="info-item">
+                        <label>Issue Type:</label>
+                        <select id="issueType">
+                            <option value="">Select issue type</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="appointment">Appointment Booking</option>
+                            <option value="emergency">Emergency</option>
+                            <option value="billing">Billing Question</option>
+                            <option value="technical">Technical Support</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Container -->
+        <div class="chat-container">
+            <div class="chat-header">
+                <div class="chat-title">
+                    <i class="fas fa-comments"></i>
+                    <h2>Customer Conversation</h2>
+                </div>
+                <div class="chat-status">
+                    <span class="status-indicator human"></span>
+                    <span>Human Agent Online</span>
+                </div>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-message">
+                    <i class="fas fa-info-circle"></i>
+                    <p>Waiting for a customer to request human assistance...</p>
+                </div>
+            </div>
+            
+            <div class="chat-input-container">
+                <div class="quick-responses">
+                    <h4>Quick Responses:</h4>
+                    <div class="quick-buttons">
+                        <button class="quick-btn" data-response="مرحباً! أنا هنا لمساعدتك. كيف يمكنني مساعدتك اليوم؟">Arabic Greeting</button>
+                        <button class="quick-btn" data-response="Hello! I'm here to help you. How can I assist you today?">English Greeting</button>
+                        <button class="quick-btn" data-response="أفهم قلقك. دعني أساعدك في ذلك.">Understanding (AR)</button>
+                        <button class="quick-btn" data-response="I understand your concern. Let me help you with that.">Understanding (EN)</button>
+                        <button class="quick-btn" data-response="سأحتاج للتحقق من هذه المعلومات. انتظر من فضلك.">Checking (AR)</button>
+                        <button class="quick-btn" data-response="I'll need to check that information for you. Please hold on.">Checking (EN)</button>
+                        <button class="quick-btn" data-response="أعتذر عن أي إزعاج. دعني أحل هذا لك.">Apology (AR)</button>
+                        <button class="quick-btn" data-response="I apologize for any inconvenience. Let me resolve this for you.">Apology (EN)</button>
+                    </div>
+                </div>
+                
+                <div class="chat-input-wrapper">
+                    <textarea id="messageInput" placeholder="Type your response here..." rows="3" maxlength="1000"></textarea>
+                    <button id="sendButton" class="send-button" disabled>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                
+                <div class="agent-actions">
+                    <button class="action-btn" id="transferBackBtn" disabled>
+                        <i class="fas fa-robot"></i>
+                        Transfer to AI
+                    </button>
+                    <button class="action-btn" id="saveNotesBtn">
+                        <i class="fas fa-save"></i>
+                        Save Notes
+                    </button>
+                    <button class="action-btn" id="escalateBtn" disabled>
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Escalate
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notes Section -->
+        <div class="notes-section">
+            <h4><i class="fas fa-sticky-note"></i> Session Notes</h4>
+            <textarea id="sessionNotes" placeholder="Add notes about this conversation..." rows="4"></textarea>
+        </div>
+    </div>
+
+    <!-- Data Display Panel (for debugging) -->
+    <div class="data-panel" id="dataPanel" style="display: none;">
+        <h4><i class="fas fa-code"></i> Received Data</h4>
+        <pre id="dataDisplay"></pre>
+    </div>
+
+    <!-- Modal for escalation -->
+    <div id="escalationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Escalate Session</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to escalate this session to a supervisor?</p>
+                <div class="escalation-reason">
+                    <label for="escalationReason">Reason for escalation:</label>
+                    <select id="escalationReason">
+                        <option value="">Select reason</option>
+                        <option value="complex">Complex technical issue</option>
+                        <option value="billing">Billing dispute</option>
+                        <option value="complaint">Customer complaint</option>
+                        <option value="emergency">Emergency situation</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="confirmEscalation" class="agent-btn danger">Escalate</button>
+                <button id="cancelEscalation" class="agent-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="online-human-script.js"></script>
+</body>
+</html>
